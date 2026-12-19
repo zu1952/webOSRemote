@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Пульт для телевизоров LG и webOS Hub — Управление ТВ со смартфона (iOS и Android)</title>
-  <meta name="description" content="Умный Wi-Fi пульт для телевизоров LG Smart TV и моделей на базе webOS Hub: Candy, Haier, Konka, RCA, Blaupunkt, Hyundai, Aiwa, Hikers, Hartens, DEXP, JVC и др. Замена Magic Remote, тачпад и голосовой поиск YouTube." />
-  <meta name="keywords" content="пульт для тв, webos пульт, webos hub бренды, пульт lg, пульт candy, пульт konka, пульт hyundai, пульт hikers, замена magic remote, управление телевизором с телефона" />
-  
-  <!-- Системный баннер установки для Safari на iOS -->
+  <title>Smart TV Remote for LG & webOS Hub — iOS & Android</title>
+  <meta name="description" content="Smart Wi-Fi Remote for LG Smart TV and webOS Hub TVs: Candy, Haier, Konka, RCA, Blaupunkt, Hyundai, Aiwa, Hikers, Hartens, DEXP, JVC. Magic Remote touchpad & YouTube voice search." />
+  <meta name="keywords" content="tv remote, webos remote, webos hub brands, lg remote, konka remote, rca remote, candy remote, hyundai remote, magic remote replacement" />
   <meta name="apple-itunes-app" content="app-id=ВАШ_APP_ID" />
 
   <style>
@@ -37,8 +35,36 @@
       padding: 0 20px;
     }
 
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 20px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
     header {
-      padding: 48px 0 36px;
+      padding: 28px 0 36px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
@@ -82,29 +108,17 @@
       transition: background 0.2s, transform 0.1s;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-ios {
-      background: var(--text);
-      color: var(--bg);
-    }
+    .btn-ios { background: var(--text); color: var(--bg); }
     .btn-ios:hover { background: #e2e8f0; }
-    .btn-android {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-android { background: var(--primary); color: #fff; }
     .btn-android:hover { background: var(--primary-hover); }
 
     section {
       padding: 44px 0;
       border-bottom: 1px solid var(--border);
     }
-    h2 {
-      font-size: 1.55rem;
-      margin-bottom: 12px;
-    }
-    .section-desc {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
+    h2 { font-size: 1.55rem; margin-bottom: 12px; }
+    .section-desc { color: var(--text-muted); margin-bottom: 24px; }
 
     .grid-2 {
       display: grid;
@@ -137,10 +151,7 @@
       padding: 3px 10px;
       border-radius: 6px;
     }
-    ul {
-      padding-left: 20px;
-      color: var(--text-muted);
-    }
+    ul { padding-left: 20px; color: var(--text-muted); }
     li { margin-bottom: 8px; }
 
     .search-box {
@@ -155,11 +166,7 @@
       outline: none;
     }
     .search-box:focus { border-color: var(--primary); }
-    .brand-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .brand-list { display: flex; flex-wrap: wrap; gap: 10px; }
     .brand-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -168,16 +175,8 @@
       font-size: 0.92rem;
       color: var(--text);
     }
-    .brand-item span {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      margin-left: 4px;
-    }
-    .empty-msg {
-      color: var(--text-muted);
-      display: none;
-      margin-top: 10px;
-    }
+    .brand-item span { color: var(--text-muted); font-size: 0.8rem; margin-left: 4px; }
+    .empty-msg { color: var(--text-muted); display: none; margin-top: 10px; }
 
     .legal-block {
       background: var(--surface);
@@ -201,18 +200,27 @@
 </head>
 <body>
 
+  <div class="container">
+    <div class="top-bar">
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="container">
-      <div class="badge">Поддержка LG Smart TV и webOS Hub</div>
-      <h1>Умный Wi-Fi пульт для телевизоров на базе webOS</h1>
-      <p class="subtitle">
+      <div class="badge" data-i18n="badge">Поддержка LG Smart TV и webOS Hub</div>
+      <h1 data-i18n="title">Умный Wi-Fi пульт для телевизоров на базе webOS</h1>
+      <p class="subtitle" data-i18n="subtitle">
         Замена классического пульта и указки Magic Remote для iPhone и Android. Тачпад, голосовой поиск YouTube, виджет на экран блокировки и быстрое переключение аудио.
       </p>
       <div class="store-buttons">
-        <a href="https://apple.com" class="btn btn-ios" target="_blank" rel="noopener">
+        <a href="https://apple.com" class="btn btn-ios" target="_blank" rel="noopener" data-i18n="btn_ios">
           Скачать в App Store (iOS)
         </a>
-        <a href="https://google.com" class="btn btn-android" target="_blank" rel="noopener">
+        <a href="https://google.com" class="btn btn-android" target="_blank" rel="noopener" data-i18n="btn_android">
           Скачать в Google Play (Android)
         </a>
       </div>
@@ -221,8 +229,8 @@
 
   <main class="container">
     <section id="supported-brands">
-      <h2>Поддерживаемые бренды телевизоров на webOS</h2>
-      <p class="section-desc">
+      <h2 data-i18n="brands_h2">Поддерживаемые бренды телевизоров на webOS</h2>
+      <p class="section-desc" data-i18n="brands_desc">
         Приложение работает со всеми телевизорами LG Smart TV (webOS 3.0 и новее), а также с более чем 600 брендами партнёрской платформы <strong>webOS Hub</strong>. Введите марку вашего ТВ для проверки:
       </p>
 
@@ -231,68 +239,55 @@
         id="brandSearch"
         class="search-box"
         placeholder="Например: LG, Candy, Konka, Hyundai, Hikers, Haier..."
-        aria-label="Поиск бренда телевизора"
+        aria-label="Search TV brand"
       />
 
       <div class="brand-list" id="brandList"></div>
-      <p class="empty-msg" id="emptyMsg">
+      <p class="empty-msg" id="emptyMsg" data-i18n="empty_msg">
         Бренд не найден в кратком списке? Если в меню вашего телевизора указана система <strong>webOS</strong> или <strong>webOS Hub</strong>, приложение подключится к нему по Wi-Fi автоматически.
       </p>
     </section>
 
     <section id="features">
-      <h2>Возможности приложения</h2>
-      <p class="section-desc">Протестируйте все функции версии Pro бесплатно в течение 7 дней (Trial) или пользуйтесь базовой версией без ограничений по времени.</p>
+      <h2 data-i18n="feat_h2">Возможности приложения</h2>
+      <p class="section-desc" data-i18n="feat_desc">Протестируйте все функции версии Pro бесплатно в течение 7 дней (Trial) или пользуйтесь базовой версией без ограничений по времени.</p>
       <div class="grid-2">
         <div class="card">
-          <h3>Базовая версия <span class="tag-free">Free</span></h3>
-          <ul>
-            <li>Автоматический поиск и подключение к ТВ по домашнему Wi-Fi.</li>
-            <li>Классический пульт с привычной раскладкой кнопок и громкостью.</li>
-            <li>Сенсорный тачпад (эмуляция Air Mouse / Magic Remote).</li>
-            <li>Быстрый запуск установленных на телевизоре приложений.</li>
-            <li>Управление YouTube: текстовый и голосовой поиск, субтитры, очередь воспроизведения.</li>
-          </ul>
+          <h3><span data-i18n="free_title">Базовая версия</span> <span class="tag-free">Free</span></h3>
+          <ul id="freeList"></ul>
         </div>
         <div class="card">
-          <h3>Расширенная версия <span class="tag-pro">Pro / 7 дней Trial</span></h3>
-          <ul>
-            <li>Управление несколькими телевизорами с заданием имён («Гостиная», «Спальня»).</li>
-            <li>Виджет быстрого запуска пульта и обложка текущего ролика на экране блокировки.</li>
-            <li>Режим «Не гасить экран» (и фоновое удержание соединения на Android).</li>
-            <li>Настраиваемые кнопки быстрого переключения аудиовыхода (саундбар, наушники, Bluetooth).</li>
-            <li>Сервисные утилиты: таймер автовыключения ТВ, тесты экрана (калибровка, битые пиксели) и паспорт устройства.</li>
-          </ul>
+          <h3><span data-i18n="pro_title">Расширенная версия</span> <span class="tag-pro" data-i18n="pro_tag">Pro / 7 дней Trial</span></h3>
+          <ul id="proList"></ul>
         </div>
       </div>
     </section>
-
     <section id="legal">
-      <h2>Правовая информация</h2>
+      <h2 data-i18n="legal_h2">Правовая информация</h2>
 
       <div class="legal-block" id="privacy">
-        <h3>Политика конфиденциальности (Privacy Policy)</h3>
-        <p><strong>Дата вступления в силу:</strong> 2026 г.</p>
-        <p>
+        <h3 data-i18n="priv_h3">Политика конфиденциальности (Privacy Policy)</h3>
+        <p data-i18n="priv_date"><strong>Дата вступления в силу:</strong> 2026 г.</p>
+        <p data-i18n="priv_p1">
           1. <strong>Сбор и использование данных:</strong> Приложение использует доступ к локальной сети Wi-Fi исключительно для обнаружения совместимых телевизоров на платформе webOS и передачи команд управления. Мы не собираем, не храним и не передаём третьим лицам ваши персональные данные, историю просмотров или голосовые запросы.
         </p>
-        <p>
+        <p data-i18n="priv_p2">
           2. <strong>Реклама и аналитика:</strong> В бесплатной версии (Free) могут использоваться сторонние рекламные SDK (например, Google AdMob), которые обрабатывают обезличенные технические идентификаторы устройства в соответствии со своей политикой конфиденциальности. В версии Pro реклама полностью отключена.
         </p>
-        <p>
+        <p data-i18n="priv_p3">
           3. <strong>Контакты:</strong> По всем вопросам работы приложения и конфиденциальности пишите на support@ваш-домен.com.
         </p>
       </div>
 
       <div class="legal-block" id="terms">
-        <h3>Условия использования (Terms of Use)</h3>
-        <p>
+        <h3 data-i18n="terms_h3">Условия использования (Terms of Use)</h3>
+        <p data-i18n="terms_p1">
           1. <strong>Подписки и ознакомительный период:</strong> Новым пользователям доступен 7-дневный бесплатный ознакомительный период (Trial) для доступа к функциям Pro. По окончании 7 дней подписка автоматически продлевается на выбранный срок (месяц или год), если автопродление не было отключено минимум за 24 часа до окончания текущего периода в настройках учётной записи App Store или Google Play.
         </p>
-        <p>
+        <p data-i18n="terms_p2">
           2. <strong>Единовременная покупка (Lifetime):</strong> Разовая покупка открывает бессрочный доступ к функциям Pro. Если до покупки Lifetime у вас была активна автопродлеваемая подписка, её необходимо отменить вручную в системных настройках магазина приложений.
         </p>
-        <p>
+        <p data-i18n="terms_p3">
           3. <strong>Отказ от ответственности:</strong> Данное приложение является независимым программным продуктом и не аффилировано с компанией LG Electronics или другими упомянутыми производителями телевизоров. Все торговые марки принадлежат их законным владельцам.
         </p>
       </div>
@@ -302,73 +297,98 @@
   <footer>
     <div class="container">
       <p style="margin-bottom: 8px;">
-        <a href="#supported-brands">Поддерживаемые бренды</a> •
-        <a href="#privacy">Политика конфиденциальности</a> •
-        <a href="#terms">Условия использования</a>
+        <a href="#supported-brands" data-i18n="foot_brands">Поддерживаемые бренды</a> •
+        <a href="#privacy" data-i18n="foot_priv">Политика конфиденциальности</a> •
+        <a href="#terms" data-i18n="foot_terms">Условия использования</a>
       </p>
-      <p>© 2026 Smart TV Remote for webOS. Независимое приложение для управления ТВ.</p>
+      <p data-i18n="foot_copy">© 2026 Smart TV Remote for webOS. Независимое приложение для управления ТВ.</p>
     </div>
   </footer>
 
   <script>
     const webosBrands = [
-      { name: "LG", note: "webOS TV (все серии)" },
-      { name: "Candy", note: "webOS Hub" },
-      { name: "Haier", note: "модели на webOS" },
-      { name: "Konka", note: "webOS Hub" },
-      { name: "RCA", note: "webOS Hub" },
-      { name: "Blaupunkt", note: "webOS Hub" },
-      { name: "Hyundai", note: "webOS Hub" },
-      { name: "Aiwa", note: "webOS Hub" },
-      { name: "JVC", note: "линейки на webOS" },
-      { name: "Polaroid", note: "webOS Hub" },
-      { name: "Hikers", note: "webOS Hub" },
-      { name: "Hartens", note: "webOS Hub" },
-      { name: "DEXP", note: "модели на webOS" },
-      { name: "Wollmer", note: "webOS Hub" },
-      { name: "Vityaz", note: "webOS Hub" },
-      { name: "Sber", note: "отдельные ODM-модели webOS" },
-      { name: "Akai", note: "webOS Hub" },
-      { name: "Westinghouse", note: "webOS Hub" },
-      { name: "Seiki", note: "webOS Hub" },
-      { name: "Linsar", note: "webOS Hub" },
-      { name: "Ayonz", note: "webOS Hub" },
-      { name: "EKO", note: "webOS Hub" },
-      { name: "Sunny", note: "webOS Hub" },
-      { name: "Makena", note: "webOS Hub" },
-      { name: "Sansui", note: "webOS Hub" },
-      { name: "Element", note: "webOS Hub" },
-      { name: "Magnavox", note: "webOS Hub" },
-      { name: "Sceptre", note: "webOS Hub" },
-      { name: "Onn.", note: "линейки на webOS" },
-      { name: "Telefunken", note: "модели на webOS" },
-      { name: "Finlux", note: "webOS Hub" },
-      { name: "Hitachi", note: "модели на webOS" },
-      { name: "Toshiba", note: "отдельные серии webOS" },
-      { name: "Sharp", note: "отдельные серии webOS" },
-      { name: "Philips", note: "отдельные модели webOS" },
-      { name: "Beko", note: "модели на webOS" }
+      { name: "LG", ru: "webOS TV (все серии)", en: "webOS TV (all series)" },
+      { name: "Candy", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Haier", ru: "модели на webOS", en: "webOS models" },
+      { name: "Konka", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "RCA", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Blaupunkt", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Hyundai", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Aiwa", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "JVC", ru: "линейки на webOS", en: "webOS series" },
+      { name: "Polaroid", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Hikers", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Hartens", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "DEXP", ru: "модели на webOS", en: "webOS models" },
+      { name: "Wollmer", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Vityaz", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Sber", ru: "отдельные ODM-модели webOS", en: "selected webOS models" },
+      { name: "Akai", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Westinghouse", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Seiki", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Linsar", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Ayonz", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "EKO", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Sunny", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Makena", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Sansui", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Element", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Magnavox", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Sceptre", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Onn.", ru: "линейки на webOS", en: "webOS series" },
+      { name: "Telefunken", ru: "модели на webOS", en: "webOS models" },
+      { name: "Finlux", ru: "webOS Hub", en: "webOS Hub" },
+      { name: "Hitachi", ru: "модели на webOS", en: "webOS models" },
+      { name: "Toshiba", ru: "отдельные серии webOS", en: "selected webOS series" },
+      { name: "Sharp", ru: "отдельные серии webOS", en: "selected webOS series" },
+      { name: "Philips", ru: "отдельные модели webOS", en: "selected webOS models" },
+      { name: "Beko", ru: "модели на webOS", en: "webOS models" }
     ];
 
-    const brandListEl = document.getElementById("brandList");
-    const searchInput = document.getElementById("brandSearch");
-    const emptyMsg = document.getElementById("emptyMsg");
-
-    function renderBrands(filter = "") {
-      const query = filter.trim().toLowerCase();
-      const filtered = webosBrands.filter(b =>
-        b.name.toLowerCase().includes(query) || b.note.toLowerCase().includes(query)
-      );
-
-      brandListEl.innerHTML = filtered
-        .map(b => `<div class="brand-item"><strong>${b.name}</strong> <span>(${b.note})</span></div>`)
-        .join("");
-
-      emptyMsg.style.display = filtered.length === 0 ? "block" : "none";
-    }
-
-    searchInput.addEventListener("input", (e) => renderBrands(e.target.value));
-    renderBrands();
-  </script>
-</body>
-</html>
+    const i18n = {
+      ru: {
+        badge: "Поддержка LG Smart TV и webOS Hub",
+        title: "Умный Wi-Fi пульт для телевизоров на базе webOS",
+        subtitle: "Замена классического пульта и указки Magic Remote для iPhone и Android. Тачпад, голосовой поиск YouTube, виджет на экран блокировки и быстрое переключение аудио.",
+        btn_ios: "Скачать в App Store (iOS)",
+        btn_android: "Скачать в Google Play (Android)",
+        brands_h2: "Поддерживаемые бренды телевизоров на webOS",
+        brands_desc: "Приложение работает со всеми телевизорами LG Smart TV (webOS 3.0 и новее), а также с более чем 600 брендами партнёрской платформы <strong>webOS Hub</strong>. Введите марку вашего ТВ для проверки:",
+        placeholder: "Например: LG, Candy, Konka, Hyundai, Hikers, Haier...",
+        empty_msg: "Бренд не найден в кратком списке? Если в меню вашего телевизора указана система <strong>webOS</strong> или <strong>webOS Hub</strong>, приложение подключится к нему по Wi-Fi автоматически.",
+        feat_h2: "Возможности приложения",
+        feat_desc: "Протестируйте все функции версии Pro бесплатно в течение 7 дней (Trial) или пользуйтесь базовой версией без ограничений по времени.",
+        free_title: "Базовая версия",
+        pro_title: "Расширенная версия",
+        pro_tag: "Pro / 7 дней Trial",
+        free_items: [
+          "Автоматический поиск и подключение к ТВ по домашнему Wi-Fi.",
+          "Классический пульт с привычной раскладкой кнопок и громкостью.",
+          "Сенсорный тачпад (эмуляция Air Mouse / Magic Remote).",
+          "Быстрый запуск установленных на телевизоре приложений.",
+          "Управление YouTube: текстовый и голосовой поиск, субтитры, очередь воспроизведения."
+        ],
+        pro_items: [
+          "Управление несколькими телевизорами с заданием имён («Гостиная», «Спальня»).",
+          "Виджет быстрого запуска пульта и обложка текущего ролика на экране блокировки.",
+          "Режим «Не гасить экран» (и фоновое удержание соединения на Android).",
+          "Настраиваемые кнопки быстрого переключения аудиовыхода (саундбар, наушники, Bluetooth).",
+          "Сервисные утилиты: таймер автовыключения ТВ, тесты экрана (калибровка, битые пиксели) и паспорт устройства."
+        ],
+        legal_h2: "Правовая информация",
+        priv_h3: "Политика конфиденциальности (Privacy Policy)",
+        priv_date: "<strong>Дата вступления в силу:</strong> 2026 г.",
+        priv_p1: "1. <strong>Сбор и использование данных:</strong> Приложение использует доступ к локальной сети Wi-Fi исключительно для обнаружения совместимых телевизоров на платформе webOS и передачи команд управления. Мы не собираем, не храним и не передаём третьим лицам ваши персональные данные, историю просмотров или голосовые запросы.",
+        priv_p2: "2. <strong>Реклама и аналитика:</strong> В бесплатной версии (Free) могут использоваться сторонние рекламные SDK (например, Google AdMob), которые обрабатывают обезличенные технические идентификаторы устройства в соответствии со своей политикой конфиденциальности. В версии Pro реклама полностью отключена.",
+        priv_p3: "3. <strong>Контакты:</strong> По всем вопросам работы приложения и конфиденциальности пишите на support@ваш-домен.com.",
+        terms_h3: "Условия использования (Terms of Use)",
+        terms_p1: "1. <strong>Подписки и ознакомительный период:</strong> Новым пользователям доступен 7-дневный бесплатный ознакомительный период (Trial) для доступа к функциям Pro. По окончании 7 дней подписка автоматически продлевается на выбранный срок (месяц или год), если автопродление не было отключено минимум за 24 часа до окончания текущего периода в настройках учётной записи App Store или Google Play.",
+        terms_p2: "2. <strong>Единовременная покупка (Lifetime):</strong> Разовая покупка открывает бессрочный доступ к функциям Pro. Если до покупки Lifetime у вас была активна автопродлеваемая подписка, её необходимо отменить вручную в системных настройках магазина приложений.",
+        terms_p3: "3. <strong>Отказ от ответственности:</strong> Данное приложение является независимым программным продуктом и не аффилировано с компанией LG Electronics или другими упомянутыми производителями телевизоров. Все торговые марки принадлежат их законным владельцам.",
+        foot_brands: "Поддерживаемые бренды",
+        foot_priv: "Политика конфиденциальности",
+        foot_terms: "Условия использования",
+        foot_copy: "© 2026 Smart TV Remote for webOS. Независимое приложение для управления ТВ."
+      },
+      en: {
+        badge: "Supports LG Smart TV & webOS Hub",
