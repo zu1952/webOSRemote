@@ -287,3 +287,88 @@
       <div class="legal-block" id="terms">
         <h3>Условия использования (Terms of Use)</h3>
         <p>
+          1. <strong>Подписки и ознакомительный период:</strong> Новым пользователям доступен 7-дневный бесплатный ознакомительный период (Trial) для доступа к функциям Pro. По окончании 7 дней подписка автоматически продлевается на выбранный срок (месяц или год), если автопродление не было отключено минимум за 24 часа до окончания текущего периода в настройках учётной записи App Store или Google Play.
+        </p>
+        <p>
+          2. <strong>Единовременная покупка (Lifetime):</strong> Разовая покупка открывает бессрочный доступ к функциям Pro. Если до покупки Lifetime у вас была активна автопродлеваемая подписка, её необходимо отменить вручную в системных настройках магазина приложений.
+        </p>
+        <p>
+          3. <strong>Отказ от ответственности:</strong> Данное приложение является независимым программным продуктом и не аффилировано с компанией LG Electronics или другими упомянутыми производителями телевизоров. Все торговые марки принадлежат их законным владельцам.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 8px;">
+        <a href="#supported-brands">Поддерживаемые бренды</a> •
+        <a href="#privacy">Политика конфиденциальности</a> •
+        <a href="#terms">Условия использования</a>
+      </p>
+      <p>© 2026 Smart TV Remote for webOS. Независимое приложение для управления ТВ.</p>
+    </div>
+  </footer>
+
+  <script>
+    const webosBrands = [
+      { name: "LG", note: "webOS TV (все серии)" },
+      { name: "Candy", note: "webOS Hub" },
+      { name: "Haier", note: "модели на webOS" },
+      { name: "Konka", note: "webOS Hub" },
+      { name: "RCA", note: "webOS Hub" },
+      { name: "Blaupunkt", note: "webOS Hub" },
+      { name: "Hyundai", note: "webOS Hub" },
+      { name: "Aiwa", note: "webOS Hub" },
+      { name: "JVC", note: "линейки на webOS" },
+      { name: "Polaroid", note: "webOS Hub" },
+      { name: "Hikers", note: "webOS Hub" },
+      { name: "Hartens", note: "webOS Hub" },
+      { name: "DEXP", note: "модели на webOS" },
+      { name: "Wollmer", note: "webOS Hub" },
+      { name: "Vityaz", note: "webOS Hub" },
+      { name: "Sber", note: "отдельные ODM-модели webOS" },
+      { name: "Akai", note: "webOS Hub" },
+      { name: "Westinghouse", note: "webOS Hub" },
+      { name: "Seiki", note: "webOS Hub" },
+      { name: "Linsar", note: "webOS Hub" },
+      { name: "Ayonz", note: "webOS Hub" },
+      { name: "EKO", note: "webOS Hub" },
+      { name: "Sunny", note: "webOS Hub" },
+      { name: "Makena", note: "webOS Hub" },
+      { name: "Sansui", note: "webOS Hub" },
+      { name: "Element", note: "webOS Hub" },
+      { name: "Magnavox", note: "webOS Hub" },
+      { name: "Sceptre", note: "webOS Hub" },
+      { name: "Onn.", note: "линейки на webOS" },
+      { name: "Telefunken", note: "модели на webOS" },
+      { name: "Finlux", note: "webOS Hub" },
+      { name: "Hitachi", note: "модели на webOS" },
+      { name: "Toshiba", note: "отдельные серии webOS" },
+      { name: "Sharp", note: "отдельные серии webOS" },
+      { name: "Philips", note: "отдельные модели webOS" },
+      { name: "Beko", note: "модели на webOS" }
+    ];
+
+    const brandListEl = document.getElementById("brandList");
+    const searchInput = document.getElementById("brandSearch");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    function renderBrands(filter = "") {
+      const query = filter.trim().toLowerCase();
+      const filtered = webosBrands.filter(b =>
+        b.name.toLowerCase().includes(query) || b.note.toLowerCase().includes(query)
+      );
+
+      brandListEl.innerHTML = filtered
+        .map(b => `<div class="brand-item"><strong>${b.name}</strong> <span>(${b.note})</span></div>`)
+        .join("");
+
+      emptyMsg.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", (e) => renderBrands(e.target.value));
+    renderBrands();
+  </script>
+</body>
+</html>
